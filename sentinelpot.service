@@ -1,0 +1,21 @@
+[Unit]
+Description=SentinelPot low-interaction honeypot
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=sentinelpot
+Group=sentinelpot
+EnvironmentFile=/etc/sentinelpot/sentinelpot.env
+ExecStart=/usr/bin/python3 /opt/sentinelpot/sentinelpot.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/sentinelpot
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+[Install]
+WantedBy=multi-user.target
