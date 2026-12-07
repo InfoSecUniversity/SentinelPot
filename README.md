@@ -1,6 +1,20 @@
 # SentinelPot native Raspberry Pi 5 edition (prototype)
 
-No Docker. Python 3 standard library + systemd. Intended for 64-bit Raspberry Pi OS. Low-interaction SSH banner, FTP username/password, HTTP fake login, RDP handshake decoys; SQLite/JSONL storage; heuristic AI prompt-injection indicators; local dashboard/API/CSV; GELF UDP and configurable syslog destinations. **Not** full interactive SSH/RDP, real AI agent emulation, or production-grade SIEM integration. No attacker code execution.
+About SentinelPot
+
+SentinelPot is an open-source honeypot project that started with a simple idea: I wanted to build something unique that I could call my own.
+
+With the help of AI, I turned that idea into a working project. I'm not a professional programmer, just an everyday Information Security Administrator with a passion for cybersecurity, learning, and experimenting with new technologies.
+
+I decided to share SentinelPot on GitHub because I believe great projects get even better when people collaborate.
+
+Whether you're a developer, security researcher, cybersecurity enthusiast, or someone who just enjoys tinkering, your contributions are welcome!
+
+SentinelPot is designed for Raspberry Pi and is currently being developed and tested on a Raspberry Pi 5 8GB of Ram.
+
+If you see something that could be improved, fixed, or expanded, please feel free to contribute. Pull requests, suggestions, and new ideas are always appreciated.
+
+Let's build something great together!
 
 ## Install on Pi
 1. Install/update 64-bit Raspberry Pi OS; enable SSH administration only from trusted management network. Install Python 3 and systemd (normally present).
