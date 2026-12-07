@@ -6,7 +6,7 @@ No Docker. Python 3 standard library + systemd. Intended for 64-bit Raspberry Pi
 1. Install/update 64-bit Raspberry Pi OS; enable SSH administration only from trusted management network. Install Python 3 and systemd (normally present).
 2. Extract package and run `sudo ./install.sh`.
 3. Check `sudo systemctl status sentinelpot` and `sudo journalctl -u sentinelpot -f`.
-4. Local test: `curl http://127.0.0.1:8080/admin`. From a trusted device on permitted network test `curl http://192.168.66.10:8080/admin`.
+4. Local test: `curl http://127.0.0.1:8080/admin`. From a trusted device on permitted network test `curl http://x.x.x.x:8080/admin`.
 5. Dashboard binds to 127.0.0.1:9090 **only**. On trusted PC tunnel: `ssh -L 9090:127.0.0.1:9090 pi@192.168.66.10`. Retrieve token via `sudo cat /etc/sentinelpot/sentinelpot.env`. API: `curl -H 'Authorization: Bearer TOKEN' http://127.0.0.1:9090/api/events`. The HTML dashboard also requires this header, so a browser needs a trusted local reverse proxy injecting it. Never expose 9090 publicly.
 6. Stop: `sudo systemctl stop sentinelpot`. Restart after config: `sudo systemctl restart sentinelpot`.
 
