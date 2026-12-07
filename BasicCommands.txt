@@ -1,0 +1,11 @@
+#checks the status of the program
+sudo systemctl status sentinelpot
+
+#view recents longs
+sudo journalctl -u sentinelpot -n 50 --no-pager
+
+#restart it manually
+sudo systemctl restart sentinelpot
+
+#shows live results
+sudo tail -f /var/lib/sentinelpot/events.jsonl
