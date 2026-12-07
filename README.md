@@ -2,14 +2,6 @@
 
 No Docker. Python 3 standard library + systemd. Intended for 64-bit Raspberry Pi OS. Low-interaction SSH banner, FTP username/password, HTTP fake login, RDP handshake decoys; SQLite/JSONL storage; heuristic AI prompt-injection indicators; local dashboard/API/CSV; GELF UDP and configurable syslog destinations. **Not** full interactive SSH/RDP, real AI agent emulation, or production-grade SIEM integration. No attacker code execution.
 
-## Network plan (proposed, not configured automatically)
-- Alta Labs honeypot VLAN **66**, gateway **192.168.66.1/24**.
-- Reserve Pi **192.168.66.10** by DHCP reservation, gateway **192.168.66.1**. Confirm the subnet and VLAN ID do not conflict with existing networks.
-- On Route10, Settings > Networks to create VLAN/network. Put the Pi's switch port in that VLAN (untagged/access). Configure explicit firewall isolation: deny VLAN 66 to all home LANs and router management; allow only a trusted management host to Pi administration; allow restricted egress for DNS/NTP/updates and approved SIEM destinations. **Test isolation before forwarding ports**.
-- Settings > Firewall > Port-forward/NAT: forward TCP 2222, 2121, 8080, 33890 to 192.168.66.10 same ports. **Do not** forward TCP 9090 or actual SSH administration. Start with HTTP 8080 only, then expand after validation.
-- Dynamic public IP is fine; verify ISP does not use CGNAT. DDNS is optional.
-- Do not disable IPv6 protections. Validate IPv6 exposure separately.
-
 ## Install on Pi
 1. Install/update 64-bit Raspberry Pi OS; enable SSH administration only from trusted management network. Install Python 3 and systemd (normally present).
 2. Extract package and run `sudo ./install.sh`.
