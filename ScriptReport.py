@@ -35,7 +35,7 @@ for kind, count in Counter(e["kind"] for e in events).most_common():
     print(f"{kind}: {count} hits")
 
 print("\n=== Latest Events ===")
-for event in events[-10:]:
+for event in events[-25:]:
     print(
         f"{event['ts']} | "
         f"{event['ip']} | "
