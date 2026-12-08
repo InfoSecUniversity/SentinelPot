@@ -10,7 +10,7 @@ I decided to share SentinelPot on GitHub because I believe great projects get ev
 
 Whether you're a developer, security researcher, cybersecurity enthusiast, or someone who just enjoys tinkering, your contributions are welcome!
 
-SentinelPot is designed for Raspberry Pi and is currently being developed and tested on a Raspberry Pi 5 8GB of Ram.
+SentinelPot is designed for Raspberry Pi and is currently being developed and tested on a Raspberry Pi 5 8GB of Ram. With the Raspberry Pi OS.
 
 If you see something that could be improved, fixed, or expanded, please feel free to contribute. Pull requests, suggestions, and new ideas are always appreciated.
 
