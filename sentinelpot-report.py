@@ -5,6 +5,7 @@
 #Attack classifications
 #latest recorded activity
 import json
+import ipaddress
 from collections import Counter
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -31,11 +32,21 @@ print("\n=== SUMMARY ===")
 print(f"Total Events: {len(events)}")
 print(f"Unique IPs: {len(set(e.get('ip') for e in events))}")
 
-print("\n=== TOP SOURCE IP ADDRESSES ===")
-for ip, count in Counter(
+print("\n=== SOURCE IP ADDRESSES (NUMERICAL ORDER) ===")
+
+ip_counts = Counter(
     e.get("ip", "Unknown") for e in events
-).most_common(20):
-    print(f"{ip:<20} {count} hits")
+)
+
+def ip_sort_key(ip):
+    try:
+        address = ipaddress.ip_address(ip)
+        return (0, address.version, int(address))
+    except ValueError:
+        return (1, 0, str(ip))
+
+for ip in sorted(ip_counts, key=ip_sort_key):
+    print(f"{ip:<20} {ip_counts[ip]} hits")
 
 print("\n=== TARGETED SERVICES ===")
 for service, count in Counter(
