@@ -70,7 +70,32 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
     def origin_ok(self):
         origin = self.headers.get('Origin')
-        return not origin or origin in (f'http://{HOST}:{PORT}', f'http://localhost:{PORT}')
+        host = self.headers.get('Host', '')
+        fetch_site = self.headers.get('Sec-Fetch-Site', '')
+
+        allowed_hosts = (
+            '127.0.0.1:9091',
+            'localhost:9091'
+        )
+
+        allowed_origins = (
+            'http://127.0.0.1:9091',
+            'http://localhost:9091'
+        )
+
+        if host not in allowed_hosts:
+            return False
+
+        if origin in allowed_origins:
+            return True
+
+        if origin == 'null' and fetch_site == 'same-origin':
+            return True
+
+        if not origin and fetch_site == 'same-origin':
+            return True
+
+        return False
 
     def do_POST(self):
         if not self.origin_ok():
