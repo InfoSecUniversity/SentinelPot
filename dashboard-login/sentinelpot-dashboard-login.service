@@ -1,0 +1,18 @@
+[Unit]
+Description=SentinelPot localhost browser login gateway
+After=sentinelpot.service
+Requires=sentinelpot.service
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/bin/python3 /opt/sentinelpot/dashboard_login.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+[Install]
+WantedBy=multi-user.target
