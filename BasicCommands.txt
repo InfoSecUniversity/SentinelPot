@@ -18,3 +18,6 @@ sudo systemctl restart sentinelpot
 
 #shows live results
 sudo tail -f /var/lib/sentinelpot/events.jsonl
+
+#running the report after script is saved. 
+sudo python3 ~/SentinelPot/sentinelpot-report.py
