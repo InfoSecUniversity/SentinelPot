@@ -21,3 +21,7 @@ sudo tail -f /var/lib/sentinelpot/events.jsonl
 
 #running the report after script is saved. 
 sudo python3 ~/SentinelPot/sentinelpot-report.py
+
+#to restart the dashboard
+sudo systemctl restart sentinelpot-dashboard-login
+sudo systemctl status sentinelpot-dashboard-login --no-pager
