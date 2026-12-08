@@ -4,7 +4,6 @@
 #Mmost targeted services
 #Attack classifications
 #latest recorded activity
-sudo python3 - <<'PY'
 import json
 from collections import Counter
 from datetime import datetime
@@ -80,4 +79,3 @@ for event in events[-30:]:
 print("\n" + "=" * 55)
 print("       END OF SENTINELPOT REPORT")
 print("=" * 55 + "\n")
-PY
