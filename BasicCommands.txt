@@ -1,6 +1,15 @@
 #checks the status of the program
 sudo systemctl status sentinelpot
 
+#To put the update script onto the system
+cd ~/SentinelPot
+git pull --ff-only
+python3 -m py_compile sentinelpot.py
+sudo bash ./install.sh
+
+#After the update script is on the system. Just run this
+cd ~/SentinelPot && ./update-sentinelpot.sh
+
 #view recents longs
 sudo journalctl -u sentinelpot -n 50 --no-pager
 
