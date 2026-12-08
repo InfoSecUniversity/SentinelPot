@@ -72,7 +72,7 @@ async def dashboard(r,w):
  finally:w.close()
 async def main():
  servers=[]
- for name,port in [('ssh',2222),('ftp',2121),('http',8080),('rdp',33890)]:servers.append(await asyncio.start_server(lambda r,w,s=name:decoy(r,w,s),'0.0.0.0',port))
+ for name,port in [('ssh',2222),('ftp',2121),('http',8080),('rdp',3389)]:servers.append(await asyncio.start_server(lambda r,w,s=name:decoy(r,w,s),'0.0.0.0',port))
  servers.append(await asyncio.start_server(dashboard,'127.0.0.1',9090))
  print('SentinelPot listening',flush=True)
  await asyncio.gather(*(s.serve_forever() for s in servers))
