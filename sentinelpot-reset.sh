@@ -1,3 +1,4 @@
+#This removes all the stats and ip address. 
 #!/bin/bash
 set -euo pipefail
 
