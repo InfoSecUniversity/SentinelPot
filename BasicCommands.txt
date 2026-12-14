@@ -25,3 +25,6 @@ sudo python3 ~/SentinelPot/sentinelpot-report.py
 #to restart the dashboard
 sudo systemctl restart sentinelpot-dashboard-login
 sudo systemctl status sentinelpot-dashboard-login --no-pager
+
+#clears the stats of the honeypot
+sudo /usr/local/sbin/sentinelpot-reset.sh
